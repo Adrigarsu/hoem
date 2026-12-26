@@ -28,9 +28,12 @@ ADR-013 and ADR-014.
   environments, which only `main` can use.
 - Auth e-mail templates are pasted in each dashboard (Authentication → Email Templates) from
   `supabase/templates/`; its README says which settings go with them.
-- **Keep-alive:** free projects pause after a week without activity, so `keep-alive.yml` calls
-  `ping()` on both every three days. GitHub disables scheduled workflows after 60 days without
-  commits; its failure e-mail is the signal to re-enable it.
+- **Keep-alive:** free projects pause after a week of low activity, so `keep-alive.yml` calls
+  `ping()` on both every day. Every three days was not enough: both paused in November 2026. Only a
+  paid plan rules a pause out.
+  - If the run fails with `curl` exit code 6 (host not found), the project is probably paused:
+    resume it in the Supabase dashboard (within 90 days), then run the workflow by hand.
+  - GitHub disables scheduled workflows after 60 days without commits: re-enable it in Actions.
 
 ## Domain and DNS
 
