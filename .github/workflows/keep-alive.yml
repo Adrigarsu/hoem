@@ -1,11 +1,11 @@
 name: Keep alive
 
-# Free Supabase projects pause after a week without activity. A real database read every three
-# days keeps staging and production awake. GitHub disables scheduled workflows after 60 days
-# without commits; the failure e-mail is the signal to re-enable this one.
+# Free Supabase projects pause after a week of low activity. A read every three days was not enough
+# (both paused in November 2026), so a real database read runs every day. It lowers the risk; only a
+# paid plan rules it out. GitHub disables scheduled workflows after 60 days without commits.
 on:
   schedule:
-    - cron: "0 6 */3 * *"
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:

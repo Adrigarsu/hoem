@@ -498,7 +498,7 @@ GitHub Actions runs these jobs on every pull request; all must pass before mergi
 
 Merging into `main` applies pending migrations to staging and then to production (production is skipped if staging fails), while Vercel deploys the build. Every migration is backward compatible and merges before the code that uses it (expand/contract, ADR-014), so either can finish first. Releases are tagged with Semantic Versioning (`v1.0.0` at Gate B).
 
-A scheduled workflow (`keep-alive.yml`, every three days and on demand) calls the `ping()` SQL function on the staging and production projects with the publishable key, so the free Supabase tier never pauses them; it fails loudly if either project does not answer.
+A scheduled workflow (`keep-alive.yml`, every day and on demand) calls the `ping()` SQL function on the staging and production projects with the publishable key, so the free Supabase tier is less likely to pause them (only a paid plan rules it out); it fails loudly if either project does not answer.
 
 ### 9.3 Observability
 
